@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.veeva.vault.vapil.api.client.VaultClient;
+import com.veeva.vault.vapil.api.model.common.WorkflowParticipantGroup;
 import com.veeva.vault.vapil.api.model.response.*;
 import com.veeva.vault.vapil.extension.ObjectRecordRequestHelper;
 import com.veeva.vault.vapil.extension.VaultClientParameterResolver;
@@ -131,10 +132,10 @@ class ObjectLifecycleWorkflowRequestTest {
         String workflowName = MULTI_RECORD_WORKFLOW_NAME;
         String record = String.format("%s,%s", record1, record2);
         String description = "Description for Test Workflow";
-//        String owners = "user:1008109";
+        String owners = "user:" + vaultClient.getUserId();
         bodyParams.put("contents__sys", record);
         bodyParams.put("description__sys", description);
-//        bodyParams.put("part_owners__c", owners);
+        bodyParams.put("part_owners__c", owners);
 
         ObjectMultiRecordWorkflowInitiateResponse resp = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
                 .setBodyParams(bodyParams)
@@ -245,6 +246,7 @@ class ObjectLifecycleWorkflowRequestTest {
             String description = "Description for Test Workflow";
             bodyParams.put("contents__sys", record);
             bodyParams.put("description__sys", description);
+            bodyParams.put("part_owners__c", "user:" + vaultClient.getUserId());
             ObjectMultiRecordWorkflowInitiateResponse workflowResponse = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
                     .setBodyParams(bodyParams)
                     .initiateMultiRecordWorkflow(MULTI_RECORD_WORKFLOW_NAME);
@@ -341,6 +343,7 @@ class ObjectLifecycleWorkflowRequestTest {
             Map<String, Object> bodyParams = new HashMap<>();
             bodyParams.put("contents__sys", String.format("Object:%s.%s", OBJECT_NAME, recordIds.get(0)));
             bodyParams.put("description__sys", "Description for Test Workflow");
+            bodyParams.put("part_owners__c", "user:" + vaultClient.getUserId());
 
             ObjectMultiRecordWorkflowInitiateResponse initiateWorkflowResponse = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
                     .setBodyParams(bodyParams)
@@ -411,6 +414,7 @@ class ObjectLifecycleWorkflowRequestTest {
             Map<String, Object> bodyParams = new HashMap<>();
             bodyParams.put("contents__sys", String.format("Object:%s.%s", OBJECT_NAME, recordIds.get(0)));
             bodyParams.put("description__sys", "Description for Test Workflow");
+            bodyParams.put("part_owners__c", "user:" + vaultClient.getUserId());
 
             ObjectMultiRecordWorkflowInitiateResponse initiateWorkflowResponse = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
                     .setBodyParams(bodyParams)
@@ -447,6 +451,177 @@ class ObjectLifecycleWorkflowRequestTest {
             assertTrue(response.isSuccessful());
             assertNotNull(response.getData());
             assertNotNull(response.getData().getName());
+        }
+    }
+
+    @Nested
+    @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+    @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+    @DisplayName("replace participants on an active workflow")
+    class TestReplaceParticipantsOnActiveWorkflow {
+
+        static final String PARTICIPANT_GROUP_NAME = "part_owners__c";
+        static final int REPLACEMENT_USER_ID = 13857979;
+
+        ObjectWorkflowReplaceParticipantsResponse response = null;
+        List<String> recordIds = new ArrayList<>();
+        int workflowId;
+
+        @BeforeAll
+        public void setup() throws InterruptedException, IOException {
+//            Create Object record
+            ObjectRecordBulkResponse createResponse = ObjectRecordRequestHelper.createMultipleObjectRecords(vaultClient, 1);
+            assertTrue(createResponse.isSuccessful());
+
+            for (ObjectRecordResponse objectRecordResponse : createResponse.getData()) {
+                assertTrue(objectRecordResponse.isSuccessful());
+                recordIds.add(objectRecordResponse.getData().getId());
+            }
+            Thread.sleep(3000);
+
+//            Initiate Workflow on Object record
+            Map<String, Object> bodyParams = new HashMap<>();
+            bodyParams.put("contents__sys", String.format("Object:%s.%s", OBJECT_NAME, recordIds.get(0)));
+            bodyParams.put("description__sys", "Description for Test Workflow");
+            bodyParams.put("part_owners__c", "user:" + vaultClient.getUserId());
+
+            ObjectMultiRecordWorkflowInitiateResponse initiateWorkflowResponse = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
+                    .setBodyParams(bodyParams)
+                    .initiateMultiRecordWorkflow(MULTI_RECORD_WORKFLOW_NAME);
+            assertTrue(initiateWorkflowResponse.isSuccessful());
+            workflowId = Integer.parseInt(initiateWorkflowResponse.getData().getWorkflowId());
+            Thread.sleep(3000);
+        }
+
+        @AfterAll
+        public void teardown() throws IOException {
+//            Cancel Workflow
+            VaultResponse actionResponse = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
+                    .initiateWorkflowAction(workflowId, "cancel");
+            assertTrue(actionResponse.isSuccessful());
+
+//            Delete Object record
+            ObjectRecordBulkResponse deleteResponse = ObjectRecordRequestHelper.deleteObjectRecords(vaultClient, recordIds);
+            assertTrue(deleteResponse.isSuccessful());
+        }
+
+        @Test
+        @Order(1)
+        void testRequest() {
+            List<Integer> userIds = new ArrayList<>();
+            userIds.add(REPLACEMENT_USER_ID);
+
+            WorkflowParticipantGroup participantGroup = new WorkflowParticipantGroup();
+            participantGroup.setParticipantGroupName(PARTICIPANT_GROUP_NAME);
+            participantGroup.setUserIds(userIds);
+
+            List<WorkflowParticipantGroup> participantGroups = new ArrayList<>();
+            participantGroups.add(participantGroup);
+
+            response = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
+                    .replaceParticipantsOnActiveWorkflow(workflowId, participantGroups);
+
+            Assertions.assertNotNull(response);
+        }
+
+        @Test
+        @Order(2)
+        public void testResponse() {
+            assertTrue(response.isSuccessful());
+            assertNotNull(response.getData());
+
+            for (ObjectWorkflowReplaceParticipantsResponse.ParticipantGroupResult result : response.getData()) {
+                assertNotNull(result.getParticipantGroupName());
+                assertNotNull(result.getResponseStatus());
+                assertNotNull(result.getAdded());
+                assertNotNull(result.getRemoved());
+                assertTrue(result.getAdded().getUserIds().contains(REPLACEMENT_USER_ID));
+                assertTrue(result.getRemoved().getUserIds().contains(Integer.parseInt(vaultClient.getUserId())));
+            }
+        }
+    }
+
+    @Nested
+    @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+    @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+    @DisplayName("remove participants from an active workflow")
+    class TestRemoveParticipantsFromActiveWorkflow {
+
+        static final String PARTICIPANT_GROUP_NAME = "part_owners__c";
+
+        ObjectWorkflowRemoveParticipantsResponse response = null;
+        List<String> recordIds = new ArrayList<>();
+        int workflowId;
+
+        @BeforeAll
+        public void setup() throws InterruptedException, IOException {
+//            Create Object record
+            ObjectRecordBulkResponse createResponse = ObjectRecordRequestHelper.createMultipleObjectRecords(vaultClient, 1);
+            assertTrue(createResponse.isSuccessful());
+
+            for (ObjectRecordResponse objectRecordResponse : createResponse.getData()) {
+                assertTrue(objectRecordResponse.isSuccessful());
+                recordIds.add(objectRecordResponse.getData().getId());
+            }
+            Thread.sleep(3000);
+
+//            Initiate Workflow on Object record
+            Map<String, Object> bodyParams = new HashMap<>();
+            bodyParams.put("contents__sys", String.format("Object:%s.%s", OBJECT_NAME, recordIds.get(0)));
+            bodyParams.put("description__sys", "Description for Test Workflow");
+            bodyParams.put("part_owners__c", "user:" + vaultClient.getUserId());
+
+            ObjectMultiRecordWorkflowInitiateResponse initiateWorkflowResponse = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
+                    .setBodyParams(bodyParams)
+                    .initiateMultiRecordWorkflow(MULTI_RECORD_WORKFLOW_NAME);
+            assertTrue(initiateWorkflowResponse.isSuccessful());
+            workflowId = Integer.parseInt(initiateWorkflowResponse.getData().getWorkflowId());
+            Thread.sleep(3000);
+        }
+
+        @AfterAll
+        public void teardown() throws IOException {
+//            Cancel Workflow
+            VaultResponse actionResponse = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
+                    .initiateWorkflowAction(workflowId, "cancel");
+            assertTrue(actionResponse.isSuccessful());
+
+//            Delete Object record
+            ObjectRecordBulkResponse deleteResponse = ObjectRecordRequestHelper.deleteObjectRecords(vaultClient, recordIds);
+            assertTrue(deleteResponse.isSuccessful());
+        }
+
+        @Test
+        @Order(1)
+        void testRequest() {
+            List<Integer> userIds = new ArrayList<>();
+            userIds.add(Integer.parseInt(vaultClient.getUserId()));
+
+            WorkflowParticipantGroup participantGroup = new WorkflowParticipantGroup();
+            participantGroup.setParticipantGroupName(PARTICIPANT_GROUP_NAME);
+            participantGroup.setUserIds(userIds);
+
+            List<WorkflowParticipantGroup> participantGroups = new ArrayList<>();
+            participantGroups.add(participantGroup);
+
+            response = vaultClient.newRequest(ObjectLifecycleWorkflowRequest.class)
+                    .removeParticipantsFromActiveWorkflow(workflowId, participantGroups);
+
+            Assertions.assertNotNull(response);
+        }
+
+        @Test
+        @Order(2)
+        public void testResponse() {
+            assertTrue(response.isSuccessful());
+            assertNotNull(response.getData());
+
+            for (ObjectWorkflowRemoveParticipantsResponse.ParticipantGroupResult result : response.getData()) {
+                assertNotNull(result.getParticipantGroupName());
+                assertNotNull(result.getResponseStatus());
+                assertNotNull(result.getRemoved());
+                assertTrue(result.getRemoved().getUserIds().contains(Integer.parseInt(vaultClient.getUserId())));
+            }
         }
     }
 }

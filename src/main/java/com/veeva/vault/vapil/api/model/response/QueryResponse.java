@@ -7,6 +7,7 @@
  */
 package com.veeva.vault.vapil.api.model.response;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -79,6 +80,33 @@ public class QueryResponse extends VaultResponse {
 
 	public void setResponseDetails(ResponseDetails responseDetails) {
 		this.set("responseDetails", responseDetails);
+	}
+
+	@JsonProperty("explain_level")
+	public String getExplainLevel() {
+		return this.getString("explain_level");
+	}
+
+	public void setExplainLevel(String explainLevel) {
+		this.set("explain_level", explainLevel);
+	}
+
+	@JsonProperty("query_string")
+	public String getQueryString() {
+		return this.getString("query_string");
+	}
+
+	public void setQueryString(String queryString) {
+		this.set("query_string", queryString);
+	}
+
+	@JsonProperty("explain_plan")
+	public ExplainPlan getExplainPlan() {
+		return (ExplainPlan) this.get("explain_plan");
+	}
+
+	public void setExplainPlan(ExplainPlan explainPlan) {
+		this.set("explain_plan", explainPlan);
 	}
 
 	public static class QueryDescribe extends VaultModel {
@@ -388,6 +416,345 @@ public class QueryResponse extends VaultResponse {
 		}
 
 		public static class FieldAdditionalData extends VaultModel {
+		}
+	}
+
+	public static class ExplainPlan extends VaultModel {
+
+		@JsonProperty("cardinality_basis")
+		public String getCardinalityBasis() {
+			return this.getString("cardinality_basis");
+		}
+
+		public void setCardinalityBasis(String cardinalityBasis) {
+			this.set("cardinality_basis", cardinalityBasis);
+		}
+
+		@JsonProperty("targets")
+		public List<ExplainTarget> getTargets() {
+			return (List<ExplainTarget>) this.get("targets");
+		}
+
+		public void setTargets(List<ExplainTarget> targets) {
+			this.set("targets", targets);
+		}
+
+		@JsonProperty("summary")
+		public ExplainSummary getSummary() {
+			return (ExplainSummary) this.get("summary");
+		}
+
+		public void setSummary(ExplainSummary summary) {
+			this.set("summary", summary);
+		}
+
+		@JsonProperty("vql_engine")
+		public ExplainVqlEngine getVqlEngine() {
+			return (ExplainVqlEngine) this.get("vql_engine");
+		}
+
+		public void setVqlEngine(ExplainVqlEngine vqlEngine) {
+			this.set("vql_engine", vqlEngine);
+		}
+
+		public static class ExplainTarget extends VaultModel {
+
+			@JsonProperty("id")
+			public String getId() {
+				return this.getString("id");
+			}
+
+			public void setId(String id) {
+				this.set("id", id);
+			}
+
+			@JsonProperty("object")
+			public String getObject() {
+				return this.getString("object");
+			}
+
+			public void setObject(String object) {
+				this.set("object", object);
+			}
+
+			@JsonProperty("target_type")
+			public String getTargetType() {
+				return this.getString("target_type");
+			}
+
+			public void setTargetType(String targetType) {
+				this.set("target_type", targetType);
+			}
+
+			@JsonProperty("position")
+			public String getPosition() {
+				return this.getString("position");
+			}
+
+			public void setPosition(String position) {
+				this.set("position", position);
+			}
+
+			@JsonProperty("traversal_type")
+			public String getTraversalType() {
+				return this.getString("traversal_type");
+			}
+
+			public void setTraversalType(String traversalType) {
+				this.set("traversal_type", traversalType);
+			}
+
+			@JsonProperty("relationship_name")
+			public String getRelationshipName() {
+				return this.getString("relationship_name");
+			}
+
+			public void setRelationshipName(String relationshipName) {
+				this.set("relationship_name", relationshipName);
+			}
+
+			@JsonProperty("initial_row_count")
+			public String getInitialRowCount() {
+				return this.getString("initial_row_count");
+			}
+
+			public void setInitialRowCount(String initialRowCount) {
+				this.set("initial_row_count", initialRowCount);
+			}
+
+			@JsonProperty("initial_row_count_execution_ms")
+			public Integer getInitialRowCountExecutionMs() {
+				return this.getInteger("initial_row_count_execution_ms");
+			}
+
+			public void setInitialRowCountExecutionMs(Integer initialRowCountExecutionMs) {
+				this.set("initial_row_count_execution_ms", initialRowCountExecutionMs);
+			}
+
+			@JsonProperty("applied_filters")
+			public String getAppliedFilters() {
+				return this.getString("applied_filters");
+			}
+
+			public void setAppliedFilters(String appliedFilters) {
+				this.set("applied_filters", appliedFilters);
+			}
+
+			@JsonProperty("applied_order")
+			public String getAppliedOrder() {
+				return this.getString("applied_order");
+			}
+
+			public void setAppliedOrder(String appliedOrder) {
+				this.set("applied_order", appliedOrder);
+			}
+
+			@JsonProperty("memory_estimate_bytes_per_row")
+			public Integer getMemoryEstimateBytesPerRow() {
+				return this.getInteger("memory_estimate_bytes_per_row");
+			}
+
+			public void setMemoryEstimateBytesPerRow(Integer memoryEstimateBytesPerRow) {
+				this.set("memory_estimate_bytes_per_row", memoryEstimateBytesPerRow);
+			}
+
+			@JsonProperty("actual_row_count")
+			public Integer getActualRowCount() {
+				return this.getInteger("actual_row_count");
+			}
+
+			public void setActualRowCount(Integer actualRowCount) {
+				this.set("actual_row_count", actualRowCount);
+			}
+
+			@JsonProperty("actual_page_size")
+			public Integer getActualPageSize() {
+				return this.getInteger("actual_page_size");
+			}
+
+			public void setActualPageSize(Integer actualPageSize) {
+				this.set("actual_page_size", actualPageSize);
+			}
+
+			@JsonProperty("initial_query")
+			public ExplainQueryPhase getInitialQuery() {
+				return (ExplainQueryPhase) this.get("initial_query");
+			}
+
+			public void setInitialQuery(ExplainQueryPhase initialQuery) {
+				this.set("initial_query", initialQuery);
+			}
+
+			@JsonProperty("paging_query")
+			public ExplainQueryPhase getPagingQuery() {
+				return (ExplainQueryPhase) this.get("paging_query");
+			}
+
+			public void setPagingQuery(ExplainQueryPhase pagingQuery) {
+				this.set("paging_query", pagingQuery);
+			}
+		}
+
+		public static class ExplainQueryPhase extends VaultModel {
+
+			@JsonProperty("cost_factors")
+			public ExplainCostFactors getCostFactors() {
+				return (ExplainCostFactors) this.get("cost_factors");
+			}
+
+			public void setCostFactors(ExplainCostFactors costFactors) {
+				this.set("cost_factors", costFactors);
+			}
+
+			@JsonProperty("execution_ms")
+			public Integer getExecutionMs() {
+				return this.getInteger("execution_ms");
+			}
+
+			public void setExecutionMs(Integer executionMs) {
+				this.set("execution_ms", executionMs);
+			}
+		}
+
+		public static class ExplainCostFactors extends VaultModel {
+
+			@JsonProperty("target_complexity")
+			public BigDecimal getTargetComplexity() {
+				return this.getBigDecimal("target_complexity");
+			}
+
+			public void setTargetComplexity(BigDecimal targetComplexity) {
+				this.set("target_complexity", targetComplexity);
+			}
+
+			@JsonProperty("complexity_factors")
+			public List<String> getComplexityFactors() {
+				return (List<String>) this.get("complexity_factors");
+			}
+
+			public void setComplexityFactors(List<String> complexityFactors) {
+				this.set("complexity_factors", complexityFactors);
+			}
+
+			@JsonProperty("security")
+			public ExplainSecurity getSecurity() {
+				return (ExplainSecurity) this.get("security");
+			}
+
+			public void setSecurity(ExplainSecurity security) {
+				this.set("security", security);
+			}
+		}
+
+		public static class ExplainSecurity extends VaultModel {
+
+			@JsonProperty("record_level")
+			public Boolean getRecordLevel() {
+				return this.getBoolean("record_level");
+			}
+
+			public void setRecordLevel(Boolean recordLevel) {
+				this.set("record_level", recordLevel);
+			}
+
+			@JsonProperty("field_level")
+			public Boolean getFieldLevel() {
+				return this.getBoolean("field_level");
+			}
+
+			public void setFieldLevel(Boolean fieldLevel) {
+				this.set("field_level", fieldLevel);
+			}
+
+			@JsonProperty("field_level_ms")
+			public Integer getFieldLevelMs() {
+				return this.getInteger("field_level_ms");
+			}
+
+			public void setFieldLevelMs(Integer fieldLevelMs) {
+				this.set("field_level_ms", fieldLevelMs);
+			}
+		}
+
+		public static class ExplainSummary extends VaultModel {
+
+			@JsonProperty("records_returned")
+			public Integer getRecordsReturned() {
+				return this.getInteger("records_returned");
+			}
+
+			public void setRecordsReturned(Integer recordsReturned) {
+				this.set("records_returned", recordsReturned);
+			}
+
+			@JsonProperty("actual_page_count")
+			public Integer getActualPageCount() {
+				return this.getInteger("actual_page_count");
+			}
+
+			public void setActualPageCount(Integer actualPageCount) {
+				this.set("actual_page_count", actualPageCount);
+			}
+
+			@JsonProperty("actual_page_size")
+			public Integer getActualPageSize() {
+				return this.getInteger("actual_page_size");
+			}
+
+			public void setActualPageSize(Integer actualPageSize) {
+				this.set("actual_page_size", actualPageSize);
+			}
+
+			@JsonProperty("total_execution_ms")
+			public Integer getTotalExecutionMs() {
+				return this.getInteger("total_execution_ms");
+			}
+
+			public void setTotalExecutionMs(Integer totalExecutionMs) {
+				this.set("total_execution_ms", totalExecutionMs);
+			}
+		}
+
+		public static class ExplainVqlEngine extends VaultModel {
+
+			@JsonProperty("operations")
+			public List<ExplainVqlEngineOperation> getOperations() {
+				return (List<ExplainVqlEngineOperation>) this.get("operations");
+			}
+
+			public void setOperations(List<ExplainVqlEngineOperation> operations) {
+				this.set("operations", operations);
+			}
+		}
+
+		public static class ExplainVqlEngineOperation extends VaultModel {
+
+			@JsonProperty("name")
+			public String getName() {
+				return this.getString("name");
+			}
+
+			public void setName(String name) {
+				this.set("name", name);
+			}
+
+			@JsonProperty("target_id")
+			public String getTargetId() {
+				return this.getString("target_id");
+			}
+
+			public void setTargetId(String targetId) {
+				this.set("target_id", targetId);
+			}
+
+			@JsonProperty("execution_ms")
+			public Integer getExecutionMs() {
+				return this.getInteger("execution_ms");
+			}
+
+			public void setExecutionMs(Integer executionMs) {
+				this.set("execution_ms", executionMs);
+			}
 		}
 	}
 

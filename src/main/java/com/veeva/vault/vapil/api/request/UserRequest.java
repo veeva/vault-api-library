@@ -29,7 +29,7 @@ import java.util.Map;
 /**
  * Users
  *
- * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.2/users">https://general.veevavault.dev/vault-api/api-reference/26.2/users</a>
+ * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.3/users">https://general.veevavault.dev/vault-api/api-reference/26.3/users</a>
  */
 public class UserRequest extends VaultRequest<UserRequest> {
 	private static Logger log = LoggerFactory.getLogger(UserRequest.class);
@@ -97,7 +97,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return MetaDataUserResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/metadata/objects/users</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-user-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-user-metadata</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-user-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-user-metadata</a>
 	 * @vapil.request <pre>
 	 * MetaDataUserResponse resp = vaultClient.newRequest(UserRequest.class).retrieveUserMetadata();</pre>
 	 * @vapil.response <pre>
@@ -136,7 +136,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserRetrieveResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/objects/users</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-all-users' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-all-users</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-all-users' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-all-users</a>
 	 * @vapil.request <pre>
 	 * UserRetrieveResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .retrieveAllUsers();</pre>
@@ -202,7 +202,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserRetrieveResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/objects/users/{id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-user</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-user</a>
 	 * @vapil.request <pre>
 	 * UserRetrieveResponse resp = vaultClient.newRequest(UserRequest.class).retrieveUser(userId);</pre>
 	 * @vapil.response <pre>
@@ -229,7 +229,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/objects/users</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/create-users/create-single-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/create-users/create-single-user</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/create-users/create-single-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/create-users/create-single-user</a>
 	 * @vapil.request <pre>
 	 * UserResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .setContentTypeForm()
@@ -252,7 +252,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserResponse
 	 * @vapil.api <pre>
 	 * PUT /api/{version}/objects/users/{id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/update-users/update-single-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/update-users/update-single-user</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/update-users/update-single-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/update-users/update-single-user</a>
 	 * @vapil.request <pre>
 	 * UserResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .setContentTypeXForm()
@@ -278,7 +278,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/objects/users/{user_id}/password</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/change-my-password' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/change-my-password</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/change-my-password' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/change-my-password</a>
 	 * @vapil.request <pre>
 	 * VaultResponse resp = vaultClient.newRequest(UserRequest.class).changePassword(userId, oldPass, newPass);</pre>
 	 * @vapil.response <pre>System.out.println(resp.getResponseStatus());
@@ -307,7 +307,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/objects/users/{id}/permissions</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-user-permissions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-user-permissions</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-user-permissions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-user-permissions</a>
 	 * @vapil.request <pre>
 	 * UserPermissionResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .retrieveUserPermissions(userId);</pre>
@@ -341,7 +341,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserResponse
 	 * @vapil.api <pre>
 	 * DELETE /api/{version}/objects/users/{user_id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/disable-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/disable-user</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/disable-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/disable-user</a>
 	 * @vapil.request <pre>
 	 * UserResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .setDomainAsTrue()
@@ -369,7 +369,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserBulkResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/objects/users</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/create-users/create-multiple-users' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/create-users/create-multiple-users</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/create-users/create-multiple-users' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/create-users/create-multiple-users</a>
 	 * @vapil.request <pre>
 	 * UserBulkResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .setContentTypeCsv()
@@ -407,7 +407,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserBulkResponse
 	 * @vapil.api <pre>
 	 * PUT /api/{version}/objects/users</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/update-users/update-multiple-users' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/update-users/update-multiple-users</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/update-users/update-multiple-users' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/update-users/update-multiple-users</a>
 	 * @vapil.request <pre>
 	 * UserBulkResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .setContentTypeCsv()
@@ -446,7 +446,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * PUT /api/{version}/objects/users/{user_id}/vault_membership/{vault_id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/update-vault-membership' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/update-vault-membership</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/update-vault-membership' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/update-vault-membership</a>
 	 * @vapil.request <pre>
 	 * VaultResponse resp = vaultClient.newRequest(UserRequest.class)
 	 *                 .setContentTypeXForm()
@@ -473,7 +473,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserLicenseUsageResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/objects/licenses</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-application-license-usage' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/retrieve-application-license-usage</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-application-license-usage' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/retrieve-application-license-usage</a>
 	 * @vapil.request <pre>
 	 * UserLicenseUsageResponse response = vaultClient.newRequest(UserRequest.class)
 	 * 		.retrieveApplicationLicenseUsage();
@@ -513,7 +513,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return UserRetrieveResponse Vault returns an array of size 1
 	 * @vapil.api <pre>
 	 * GET /api/{version}/objects/users/me</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/validate-session-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/validate-session-user</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/validate-session-user' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/validate-session-user</a>
 	 * @vapil.request <pre>
 	 * UserRetrieveResponse resp = vaultClient.newRequest(UserRequest.class).validateSessionUser();</pre>
 	 * @vapil.response <pre>
@@ -543,7 +543,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return ApiAccessTokenResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/objects/users/{user_id}/api_access_token__sys</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/api-access-tokens/generate-api-access-token' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/api-access-tokens/generate-api-access-token</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/api-access-tokens/generate-api-access-token' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/api-access-tokens/generate-api-access-token</a>
 	 * @vapil.request <pre>
 	 * ApiAccessTokenResponse response = vaultClient.newRequest(UserRequest.class)
 	 * 		.setExpiryDate(ZonedDateTime.now(ZoneId.of("UTC")).plusDays(7))
@@ -577,7 +577,7 @@ public class UserRequest extends VaultRequest<UserRequest> {
 	 * @return ApiAccessTokenResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/objects/users/me/api_access_token__sys</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/users/api-access-tokens/generate-my-api-access-token' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/users/api-access-tokens/generate-my-api-access-token</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/users/api-access-tokens/generate-my-api-access-token' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/users/api-access-tokens/generate-my-api-access-token</a>
 	 * @vapil.request <pre>
 	 * ApiAccessTokenResponse response = vaultClient.newRequest(UserRequest.class)
 	 * 		.setExpiryDate(ZonedDateTime.now(ZoneId.of("UTC")).plusDays(7))

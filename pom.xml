@@ -5,7 +5,7 @@
 
     <groupId>com.veeva.vault</groupId>
     <artifactId>vapil</artifactId>
-    <version>26.2.1</version>
+    <version>26.3.0</version>
 
     <packaging>jar</packaging>
 
@@ -13,6 +13,7 @@
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <vapil.version>${project.version}</vapil.version>
+        <test.groups>SmokeTest</test.groups>
     </properties>
 
     <dependencyManagement>
@@ -40,22 +41,22 @@
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
-            <version>2.20.1</version>
+            <version>2.22.1</version>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.20.1</version>
+            <version>2.22.1</version>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
-            <version>2.20</version>
+            <version>2.22</version>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-csv</artifactId>
-            <version>2.20.1</version>
+            <version>2.22.1</version>
         </dependency>
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
@@ -184,7 +185,7 @@
                 <version>2.22.1</version>
                 <configuration>
                     <!--					<testFailureIgnore>true</testFailureIgnore>-->
-                    <groups>SmokeTest</groups>
+                    <groups>${test.groups}</groups>
                 </configuration>
             </plugin>
             <plugin>

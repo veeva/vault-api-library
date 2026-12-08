@@ -23,7 +23,7 @@ import java.time.format.DateTimeFormatter;
 /**
  * Sandbox Vaults
  *
- * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults">https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults</a>
+ * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults">https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults</a>
  */
 public class SandboxRequest extends VaultRequest<SandboxRequest> {
 
@@ -78,7 +78,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/sandbox</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/retrieve-sandboxes' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/retrieve-sandboxes</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/retrieve-sandboxes' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/retrieve-sandboxes</a>
      */
     public SandboxResponse retrieveSandboxes() {
         String url = vaultClient.getAPIEndpoint(URL_SANDBOX);
@@ -99,7 +99,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/sandbox/{vault_id}</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/retrieve-sandbox-details-by-id' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/retrieve-sandbox-details-by-id</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/retrieve-sandbox-details-by-id' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/retrieve-sandbox-details-by-id</a>
      */
     public SandboxDetailsResponse retrieveSandboxDetailsById(int vaultId) {
         String url = vaultClient.getAPIEndpoint(URL_SANDBOX_DETAILS).replace("{vault_id}", String.valueOf(vaultId));
@@ -118,7 +118,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/actions/recheckusage</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/recheck-sandbox-usage-limit' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/recheck-sandbox-usage-limit</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/recheck-sandbox-usage-limit' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/recheck-sandbox-usage-limit</a>
 
      */
     public VaultResponse recheckUsageLimit() {
@@ -140,7 +140,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/batch/changesize</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/change-sandbox-size' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/change-sandbox-size</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/change-sandbox-size' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/change-sandbox-size</a>
 
      */
     public VaultResponse changeSandboxSize(String name, SandboxSize sandboxSize) {
@@ -170,7 +170,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/sandbox_entitlements</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults</a>
 
      */
     public SandboxEntitlementResponse retrieveSandboxEntitlements() {
@@ -197,7 +197,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/entitlements/set</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/set-sandbox-entitlements' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/set-sandbox-entitlements</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/set-sandbox-entitlements' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/set-sandbox-entitlements</a>
 
      */
     public SandboxResponse setSandboxEntitlements(String name,
@@ -233,7 +233,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/create-or-refresh-sandbox' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/create-or-refresh-sandbox</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/create-or-refresh-sandbox' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/create-or-refresh-sandbox</a>
 
      */
     public JobCreateResponse createOrRefreshSandbox(String type, String domain, String name) {
@@ -277,7 +277,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/{vault_id}/actions/refresh</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/refresh-sandbox-from-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/refresh-sandbox-from-snapshot</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/refresh-sandbox-from-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/refresh-sandbox-from-snapshot</a>
 
      */
     public JobCreateResponse refreshSandboxFromSnapshot(int vaultId, String sourceSnapshot) {
@@ -300,7 +300,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * DELETE /api/{version}/objects/sandbox/{name}</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/delete-sandbox' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/delete-sandbox</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/delete-sandbox' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/delete-sandbox</a>
 
      */
     public VaultResponse deleteSandbox(String name) {
@@ -325,7 +325,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/snapshot</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/create-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/create-sandbox-snapshot</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/create-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/create-sandbox-snapshot</a>
 
      */
     public JobCreateResponse createSandboxSnapshot(String sourceSandbox, String name, String description, Boolean includeData) {
@@ -350,7 +350,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/sandbox/snapshot</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/retrieve-sandbox-snapshots' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/retrieve-sandbox-snapshots</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/retrieve-sandbox-snapshots' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/retrieve-sandbox-snapshots</a>
 
      */
 
@@ -373,7 +373,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * DELETE /api/{version}/objects/sandbox/snapshot/{api_name}</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/delete-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/delete-sandbox-snapshot</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/delete-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/delete-sandbox-snapshot</a>
 
      */
     public VaultResponse deleteSandboxSnapshot(String apiName) {
@@ -396,7 +396,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/snapshot/{api_name}/actions/update</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/update-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/update-sandbox-snapshot</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/update-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/update-sandbox-snapshot</a>
 
      */
 
@@ -421,7 +421,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/snapshot/{api_name}/actions/upgrade</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/upgrade-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/sandbox-snapshots/upgrade-sandbox-snapshot</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/upgrade-sandbox-snapshot' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/sandbox-snapshots/upgrade-sandbox-snapshot</a>
 
      */
 
@@ -444,7 +444,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/actions/buildproduction</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/pre-production-vaults/build-production-vault' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/pre-production-vaults/build-production-vault</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/pre-production-vaults/build-production-vault' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/pre-production-vaults/build-production-vault</a>
 
      */
     public JobCreateResponse buildProductionVault(String source) {
@@ -465,7 +465,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/actions/promoteproduction</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/pre-production-vaults/promote-to-production' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/pre-production-vaults/promote-to-production</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/pre-production-vaults/promote-to-production' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/pre-production-vaults/promote-to-production</a>
      */
     public VaultResponse promoteToProduction(String name) {
         String url = vaultClient.getAPIEndpoint(URL_PRODUCTION_PROMOTE);
@@ -485,7 +485,7 @@ public class SandboxRequest extends VaultRequest<SandboxRequest> {
      * @return ApiAccessTokenResponse
      * @vapil.api <pre>
      * POST /api/{version}/objects/sandbox/{sandbox_name}/users/me/api_access_token__sys</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/generate-api-access-token-for-sandbox' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/sandbox-vaults/generate-api-access-token-for-sandbox</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/generate-api-access-token-for-sandbox' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/sandbox-vaults/generate-api-access-token-for-sandbox</a>
      * @vapil.request <pre>
      * ApiAccessTokenResponse response = vaultClient.newRequest(SandboxRequest.class)
      * 		.setExpiryDate(ZonedDateTime.now(ZoneId.of("UTC")).plusDays(7))

@@ -20,7 +20,7 @@ import java.time.format.DateTimeFormatter;
 /**
  * Object Record Attachments requests
  *
- * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments">https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments</a>
+ * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments">https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments</a>
  */
 public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAttachmentRequest> {
 	private static Logger log = LoggerFactory.getLogger(ObjectRecordAttachmentRequest.class);
@@ -35,6 +35,9 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	private static final String URL_OBJ_REC_ATTACHMENT_VERSION = "/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/versions/{attachment_version}";
 	private static final String URL_OBJ_REC_ATTACHMENT_VERSION_FILE = "/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/versions/{attachment_version}/file";
 	private static final String URL_OBJ_REC_ATTACHMENT_VERSIONS = "/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/versions";
+	private static final String URL_OBJ_REC_ATTACHMENTS_EXPORT = "/vobjects/{object_name}/attachments/actions/export";
+	private static final String URL_OBJ_REC_ATTACHMENTS_EXPORT_RESULTS = "/vobjects/{object_name}/attachments/actions/export/{job_id}/results";
+	private static final String URL_OBJ_REC_ATTACHMENTS_EXPORT_DOWNLOAD = "/vobjects/{object_name}/attachments/files/{file_part_name}";
 
 	/**
 	 * If you’re identifying object records in your input by a unique field, add idParam={fieldname} to the request endpoint.
@@ -45,6 +48,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	private static final String PARAM_START_DATE = "start_date";
 	private static final String PARAM_END_DATE = "end_date";
 	private static final String PARAM_LIMIT = "limit";
+	private static final String PARAM_ALL_VERSIONS = "allVersions";
 
 	private HttpRequestConnector.BinaryFile binaryFile;
 	private String headerAccept = HttpRequestConnector.HTTP_CONTENT_TYPE_JSON;
@@ -57,6 +61,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	private ZonedDateTime startDate;
 	private ZonedDateTime endDate;
 	private Integer limit;
+	private Boolean allVersions;
 
 	// Required date format for retrieve deleted object record attachments request
 	private static final String DATE_TIME_PATTERN = "yyyy-MM-dd'T'HH:mm:ss'Z'";
@@ -71,7 +76,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return Boolean indicating if the Object allows attachments. Null if error occurs
 	 * @vapil.api <pre>
 	 * GET /api/{version}/metadata/vobjects/{object_name}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/determine-if-attachments-are-enabled-on-an-object' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/determine-if-attachments-are-enabled-on-an-object</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/determine-if-attachments-are-enabled-on-an-object' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/determine-if-attachments-are-enabled-on-an-object</a>
 	 * @vapil.request <pre>
 	 * Boolean attachmentsEnabled = vaultClient.newRequest(ObjectRecordAttachmentRequest.class).attachmentsEnabled(objectName);</pre>
 	 * @vapil.response <pre>System.out.println("attachmentsEnabled = " + attachmentsEnabled);
@@ -94,7 +99,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/attachments</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachments</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachments</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentResponse attachmentResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 					.retrieveObjectRecordAttachments(objectName,recordId);</pre>
@@ -140,7 +145,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachment-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachment-metadata</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachment-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachment-metadata</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentResponse metadataResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 				.retrieveObjectRecordAttachmentMetadata(objectName,recordId,attachmentId);</pre>
@@ -187,7 +192,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentVersionResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/versions</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachment-versions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachment-versions</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachment-versions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachment-versions</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentVersionResponse response = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 		.retrieveObjectRecordAttachmentVersions(OBJECT_NAME, recordId, attachmentId);
@@ -221,7 +226,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/version/{attachment_version}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachment-version-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-object-record-attachment-version-metadata</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachment-version-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachment-version-metadata</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentResponse versionMetadataResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 				.retrieveObjectRecordAttachmentVersionMetadata(objectName,recordId,attachmentId,versionId);</pre>
@@ -267,7 +272,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentDeletionResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/objects/deletions/vobjects/{object_name}/attachments</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-deleted-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/retrieve-deleted-object-record-attachments</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-deleted-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-deleted-object-record-attachments</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentDeletionResponse response = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 		.setStartDate(startDate)
@@ -317,7 +322,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/file</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/download-object-record-attachment-file' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/download-object-record-attachment-file</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-object-record-attachment-file' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-object-record-attachment-file</a>
 	 * @vapil.request <pre>
 	 * VaultResponse VaultResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class).downloadObjectRecordAttachmentFile(
 	 * 					objectName,
@@ -376,7 +381,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/versions/{attachment_version}/file</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/download-object-record-attachment-version-file' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/download-object-record-attachment-version-file</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-object-record-attachment-version-file' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-object-record-attachment-version-file</a>
 	 * @vapil.request <i>Example 1</i>
 	 * <pre>
 	 * VaultResponse VaultResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
@@ -438,7 +443,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/file</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/download-all-object-record-attachment-files' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/download-all-object-record-attachment-files</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-all-object-record-attachment-files' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-all-object-record-attachment-files</a>
 	 * @vapil.request <i>Example 1</i>
 	 * <pre>
 	 * VaultResponse VaultResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class).downloadAllObjectRecordAttachmentFiles(
@@ -498,7 +503,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/vobjects/{object_name}/{object_record_id}/attachments</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/create-object-record-attachment' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/create-object-record-attachment</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/create-object-record-attachment' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/create-object-record-attachment</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentResponse createResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 						.setInputPath(testFile.getAbsolutePath())
@@ -534,7 +539,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/vobjects/{object_name}/attachments/batch</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/create-multiple-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/create-multiple-object-record-attachments</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/create-multiple-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/create-multiple-object-record-attachments</a>
 	 */
 	public ObjectRecordAttachmentResponse createMultipleObjectRecordAttachments(String objectName) {
 		return sendObjectRecordAttachmentRequest(objectName,
@@ -552,7 +557,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}/versions/{attachment_version}?restore=true</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/restore-object-record-attachment-version' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/restore-object-record-attachment-version</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/restore-object-record-attachment-version' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/restore-object-record-attachment-version</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentResponse restoreResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 					.restoreObjectRecordAttachmentVersion(objectName,recordId,attachmentId,versionId);</pre>
@@ -582,7 +587,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * PUT /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/update-object-record-attachment-description' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/update-object-record-attachment-description</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/update-object-record-attachment-description' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/update-object-record-attachment-description</a>
 	 */
 	public ObjectRecordAttachmentResponse updateObjectRecordAttachmentDescription(String objectName, String recordId, int attachmentId, String description) {
 		String url = vaultClient.getAPIEndpoint(URL_OBJ_REC_ATTACHMENT);
@@ -605,7 +610,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * PUT /api/{version}/vobjects/{object_name}/attachments/batch</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/update-multiple-object-record-attachment-descriptions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/update-multiple-object-record-attachment-descriptions</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/update-multiple-object-record-attachment-descriptions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/update-multiple-object-record-attachment-descriptions</a>
 	 */
 	public ObjectRecordAttachmentResponse updateMultipleObjectRecordAttachments(String objectName) {
 		return sendObjectRecordAttachmentRequest(objectName,
@@ -622,7 +627,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * DELETE /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/delete-object-record-attachment' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/delete-object-record-attachment</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/delete-object-record-attachment' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/delete-object-record-attachment</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentResponse deleteResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 				.deleteObjectRecordAttachment(objectName,recordId,attachmentId);</pre>
@@ -647,7 +652,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * DELETE /api/{version}/vobjects/{object_name}/attachments/batch</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/delete-multiple-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/delete-multiple-object-record-attachments</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/delete-multiple-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/delete-multiple-object-record-attachments</a>
 	 */
 	public ObjectRecordAttachmentResponse deleteMultipleObjectRecordAttachments(String objectName) {
 		return sendObjectRecordAttachmentRequest(objectName,
@@ -665,7 +670,7 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 * @return ObjectRecordAttachmentResponse
 	 * @vapil.api <pre>
 	 * DELETE /api/{version}/vobjects/{object_name}/{object_record_id}/attachments/{attachment_id}versions/{attachment_version}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/delete-object-record-attachment-version' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/object-record-attachments/delete-object-record-attachment-version</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/delete-object-record-attachment-version' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/delete-object-record-attachment-version</a>
 	 * @vapil.request <pre>
 	 * ObjectRecordAttachmentResponse deleteResponse = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
 	 * 				.deleteObjectRecordAttachmentVersion(objectName,recordId,attachmentId,versionId);</pre>
@@ -681,6 +686,153 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 		HttpRequestConnector request = new HttpRequestConnector(url);
 
 		return send(HttpMethod.DELETE, request, ObjectRecordAttachmentResponse.class);
+	}
+
+	/**
+	 * Export Object Record Attachments
+	 * <p>
+	 * Export attachments in bulk from the specified object records. This endpoint starts a job to
+	 * create a {@code tar.gz} export file for later retrieval. A single export can include up to
+	 * 100,000 attachment files and the size must not exceed 250 GB. Each attachment version counts
+	 * as a separate file.
+	 * <p>
+	 * When the job completes, use the Retrieve Object Record Attachments Export Results endpoint
+	 * to retrieve the export file name.
+	 * <p>
+	 * Supply the JSON request body via one of: {@link #setRequestString(String)},
+	 * {@link #setInputPath(String)}, or {@link #setBinaryFile(String, byte[])}.
+	 *
+	 * @param objectName The name of the object from which to export attachments
+	 * @return ObjectRecordAttachmentExportResponse
+	 * @vapil.api <pre>
+	 * POST /api/{version}/vobjects/{object_name}/attachments/actions/export</pre>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/export-object-record-attachments' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/export-object-record-attachments</a>
+	 * @vapil.request <pre>
+	 * <i>Example 1 - From Request String</i>
+	 * ObjectRecordAttachmentExportResponse response = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
+	 * 		.setAllVersions(true)
+	 * 		.setRequestString(jsonString)
+	 * 		.exportObjectRecordAttachments(objectName);
+	 *
+	 * <i>Example 2 - From Input File</i>
+	 * ObjectRecordAttachmentExportResponse response = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
+	 * 		.setAllVersions(true)
+	 * 		.setInputPath(inputPath)
+	 * 		.exportObjectRecordAttachments(objectName);
+	 *
+	 * <i>Example 3 - From Binary</i>
+	 * ObjectRecordAttachmentExportResponse response = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
+	 * 		.setAllVersions(true)
+	 * 		.setBinaryFile("export_record_attachments.json", bytesArray)
+	 * 		.exportObjectRecordAttachments(objectName);
+	 * </pre>
+	 * @vapil.response <pre>
+	 * System.out.println("Job ID: " + response.getData().getJobId());
+	 * for (ObjectRecordAttachmentExportResponse.Data.ExportResult result : response.getData().getRecords()) {
+	 * 		System.out.println("Response Status: " + result.getResponseStatus());
+	 * 		if (result.getData() != null) {
+	 * 			System.out.println("Record ID: " + result.getData().getId());
+	 * 		}
+	 * }
+	 * </pre>
+	 */
+	public ObjectRecordAttachmentExportResponse exportObjectRecordAttachments(String objectName) {
+		String url = vaultClient.getAPIEndpoint(URL_OBJ_REC_ATTACHMENTS_EXPORT);
+		url = url.replace("{object_name}", objectName);
+
+		HttpRequestConnector request = new HttpRequestConnector(url);
+		request.addHeaderParam(HttpRequestConnector.HTTP_HEADER_CONTENT_TYPE, HttpRequestConnector.HTTP_CONTENT_TYPE_JSON);
+
+		if (allVersions != null) {
+			request.addQueryParam(PARAM_ALL_VERSIONS, allVersions);
+		}
+
+		if (inputPath != null && !inputPath.isEmpty())
+			request.addFile(HttpRequestConnector.HTTP_CONTENT_TYPE_JSON, inputPath);
+
+		if (requestString != null && !requestString.isEmpty())
+			request.addRawString(HttpRequestConnector.HTTP_CONTENT_TYPE_JSON, requestString);
+
+		if (binaryFile != null)
+			request.addBinary(HttpRequestConnector.HTTP_CONTENT_TYPE_JSON, binaryFile.getBinaryContent());
+
+		return send(HttpMethod.POST, request, ObjectRecordAttachmentExportResponse.class);
+	}
+
+	/**
+	 * <b>Retrieve Object Record Attachments Export Results</b>
+	 * <p>
+	 * Retrieve the results of the job requested by the Export Object Record Attachments endpoint.
+	 * Returns {@code SUCCESS} only if the job is complete.
+	 *
+	 * @param objectName The name of the object from which attachments were exported
+	 * @param jobId      The job ID from the Export Object Record Attachments response
+	 * @return ObjectRecordAttachmentExportResultsResponse
+	 * @vapil.api <pre>
+	 * GET /api/{version}/vobjects/{object_name}/attachments/actions/export/{job_id}/results</pre>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachments-export-results' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/retrieve-object-record-attachments-export-results</a>
+	 * @vapil.request <pre>
+	 * ObjectRecordAttachmentExportResultsResponse response = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
+	 * 		.retrieveObjectRecordAttachmentsExportResults(objectName, jobId);
+	 * </pre>
+	 * @vapil.response <pre>
+	 * System.out.println("File Name: " + response.getData().getFilename());
+	 * System.out.println("File Size: " + response.getData().getSize());
+	 * System.out.println("File Parts: " + response.getData().getFileparts());
+	 * System.out.println("Record Count: " + response.getData().getRecordCount());
+	 * System.out.println("Attachment Count: " + response.getData().getAttachmentCount());
+	 * for (ObjectRecordAttachmentExportResultsResponse.Data.FilePart filePart : response.getData().getFilepartDetails()) {
+	 * 		System.out.println("-----File Part-----");
+	 * 		System.out.println("File Part Name: " + filePart.getName());
+	 * 		System.out.println("File Part Filename: " + filePart.getFilename());
+	 * 		System.out.println("File Part Size: " + filePart.getSize());
+	 * }
+	 * </pre>
+	 */
+	public ObjectRecordAttachmentExportResultsResponse retrieveObjectRecordAttachmentsExportResults(String objectName, String jobId) {
+		String url = vaultClient.getAPIEndpoint(URL_OBJ_REC_ATTACHMENTS_EXPORT_RESULTS)
+				.replace("{object_name}", objectName)
+				.replace("{job_id}", jobId);
+
+		HttpRequestConnector request = new HttpRequestConnector(url);
+		request.addHeaderParam(HttpRequestConnector.HTTP_HEADER_ACCEPT, HttpRequestConnector.HTTP_CONTENT_TYPE_JSON);
+
+		return send(HttpMethod.GET, request, ObjectRecordAttachmentExportResultsResponse.class);
+	}
+
+	/**
+	 * <b>Download Object Record Attachments Export File</b>
+	 * <p>
+	 * Download an export file part generated by the Export Object Record Attachments endpoint.
+	 * Obtain the file part name from the Retrieve Object Record Attachments Export Results response.
+	 *
+	 * @param objectName   The name of the object from which attachments were exported
+	 * @param filePartName The name of the file part to download
+	 * @return VaultResponse
+	 * @vapil.api <pre>
+	 * GET /api/{version}/vobjects/{object_name}/attachments/files/{file_part_name}</pre>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-object-record-attachments-export-file' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/vault-objects/object-record-attachments/download-object-record-attachments-export-file</a>
+	 * @vapil.request <pre>
+	 * VaultResponse response = vaultClient.newRequest(ObjectRecordAttachmentRequest.class)
+	 * 		.downloadObjectRecordAttachmentsExportFile(objectName, filePartName);
+	 * </pre>
+	 * @vapil.response <pre>
+	 * System.out.println("Content-Type: " + response.getHeaderContentType());
+	 * System.out.println("Content-Disposition: " + response.getHttpHeaderContentDisposition());
+	 * </pre>
+	 */
+	public VaultResponse downloadObjectRecordAttachmentsExportFile(String objectName, String filePartName) {
+		String url = vaultClient.getAPIEndpoint(URL_OBJ_REC_ATTACHMENTS_EXPORT_DOWNLOAD)
+				.replace("{object_name}", objectName)
+				.replace("{file_part_name}", filePartName);
+
+		HttpRequestConnector request = new HttpRequestConnector(url);
+
+		if (outputPath != null) {
+			return sendToFile(HttpMethod.GET, request, outputPath, VaultResponse.class);
+		} else {
+			return sendReturnBinary(HttpMethod.GET, request, VaultResponse.class);
+		}
 	}
 
 	/**
@@ -875,6 +1027,18 @@ public class ObjectRecordAttachmentRequest extends VaultRequest<ObjectRecordAtta
 	 */
 	public ObjectRecordAttachmentRequest setLimit(Integer limit) {
 		this.limit = limit;
+		return this;
+	}
+
+	/**
+	 * Set to {@code true} to export all versions of each attachment.
+	 * If {@code false} or omitted, only the latest version is exported.
+	 *
+	 * @param allVersions whether to export all attachment versions
+	 * @return ObjectRecordAttachmentRequest
+	 */
+	public ObjectRecordAttachmentRequest setAllVersions(Boolean allVersions) {
+		this.allVersions = allVersions;
 		return this;
 	}
 

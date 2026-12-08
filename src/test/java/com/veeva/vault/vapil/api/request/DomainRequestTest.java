@@ -3,6 +3,7 @@ package com.veeva.vault.vapil.api.request;
 import com.veeva.vault.vapil.api.client.VaultClient;
 import com.veeva.vault.vapil.api.model.response.DomainResponse;
 import com.veeva.vault.vapil.api.model.response.DomainsResponse;
+import com.veeva.vault.vapil.api.model.response.VaultInformationResponse;
 import com.veeva.vault.vapil.api.model.response.VaultResponse;
 import com.veeva.vault.vapil.extension.VaultClientParameterResolver;
 import org.junit.jupiter.api.*;
@@ -25,6 +26,43 @@ public class DomainRequestTest {
         Assertions.assertTrue(vaultClient.getAuthenticationResponse().isSuccessful());
     }
 
+
+    @Nested
+    @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+    @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+    @DisplayName("successfully retrieve vault information")
+    class TestRetrieveVaultInformation {
+
+        private VaultInformationResponse response = null;
+
+        @Test
+        @Order(1)
+        public void testRequest() {
+            response = vaultClient.newRequest(DomainRequest.class)
+                    .retrieveVaultInformation();
+
+            assertTrue(response != null);
+        }
+
+        @Test
+        @Order(2)
+        public void testResponse() {
+            assertTrue(response.isSuccessful());
+            assertNotNull(response.getData());
+            assertNotNull(response.getData().getId());
+            assertNotNull(response.getData().getName());
+            assertNotNull(response.getData().getDns());
+            assertNotNull(response.getData().getDomain());
+            assertNotNull(response.getData().getVaultType());
+            assertNotNull(response.getData().getDomainType());
+
+            VaultInformationResponse.VaultInformation.VaultFamily family = response.getData().getVaultFamily();
+            assertNotNull(family);
+            assertNotNull(family.getName());
+            assertNotNull(family.getLabel());
+//            assertNotNull(family.isVaultBasics());
+        }
+    }
 
     @Nested
     @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

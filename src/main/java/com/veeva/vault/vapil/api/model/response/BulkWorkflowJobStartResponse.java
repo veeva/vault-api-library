@@ -34,5 +34,25 @@ public class BulkWorkflowJobStartResponse extends VaultResponse {
 		public void setJobId(Integer jobId) {
 			this.set("job_id", jobId);
 		}
+
+		@JsonProperty("url")
+		public String getUrl() {
+			return this.getString("url");
+		}
+
+		@JsonProperty("url")
+		public void setUrl(String url) {
+			this.set("url", url);
+		}
+
+		@JsonProperty("results_url")
+		public String getResultsUrl() {
+			return this.getString("results_url");
+		}
+
+		@JsonProperty("results_url")
+		public void setResultsUrl(String resultsUrl) {
+			this.set("results_url", resultsUrl);
+		}
 	}
 }

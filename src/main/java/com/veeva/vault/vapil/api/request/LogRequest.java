@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 /**
  * The Audit APIs retrieve information about audits and audit types
  *
- * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.2/logs">https://general.veevavault.dev/vault-api/api-reference/26.2/logs</a>
+ * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.3/logs">https://general.veevavault.dev/vault-api/api-reference/26.3/logs</a>
  */
 public class LogRequest extends VaultRequest<LogRequest> {
 	// API Endpoints
@@ -142,7 +142,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return AuditTypesResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/metadata/audittrail</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit/retrieve-audit-types' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit/retrieve-audit-types</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit/retrieve-audit-types' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit/retrieve-audit-types</a>
 	 * @vapil.request <pre>
 	 * AuditTypesResponse resp = vaultClient.newRequest(LogRequest.class)
 	 * 				.retrieveAuditTypes();</pre>
@@ -168,7 +168,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return AuditMetadataResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/metadata/audittrail/{audit_trail_type}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit/retrieve-audit-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit/retrieve-audit-metadata</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit/retrieve-audit-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit/retrieve-audit-metadata</a>
 	 * @vapil.request <pre>
 	 * AuditMetadataResponse resp = vaultClient.newRequest(LogRequest.class)
 	 * 				.retrieveAuditMetadata(LogRequest.AuditTrailType.DOCUMENT);</pre>
@@ -212,7 +212,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * JobCreateResponse when format result is CSV
 	 * @vapil.api <pre>
 	 * GET /api/{version}/audittrail/{audit_trail_type}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit/retrieve-audit-details' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit/retrieve-audit-details</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit/retrieve-audit-details' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit/retrieve-audit-details</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - DocumentAuditResponse</i>
 	 * DocumentAuditResponse resp = vaultClient.newRequest(LogRequest.class)
@@ -438,7 +438,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return DocumentAuditResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/objects/documents/{doc_id}/audittrail</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit-history/retrieve-complete-audit-history-for-a-single-document' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit-history/retrieve-complete-audit-history-for-a-single-document</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit-history/retrieve-complete-audit-history-for-a-single-document' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit-history/retrieve-complete-audit-history-for-a-single-document</a>
 	 * @vapil.request <pre>
 	 * DocumentAuditResponse resp = vaultClient.newRequest(LogRequest.class)
 	 * 			.setLimit(4) // Just pull 4 records so the results can be viewed more easily
@@ -519,7 +519,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return ObjectAuditResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/vobjects/{object_name}/{object_record_id}/audittrail</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit-history/retrieve-complete-audit-history-for-a-single-object-record' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/audit-history/retrieve-complete-audit-history-for-a-single-object-record</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit-history/retrieve-complete-audit-history-for-a-single-object-record' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/audit-history/retrieve-complete-audit-history-for-a-single-object-record</a>
 	 * @vapil.request <pre>
 	 * ObjectAuditResponse resp = vaultClient.newRequest(LogRequest.class)
 	 * 				.setFormatResult(LogRequest.FormatResultType.JSON)
@@ -600,7 +600,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * JobCreateResponse when format result is CSV
 	 * @vapil.api <pre>
 	 * GET /api/{version}/notifications/histories</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/retrieve-email-notification-histories' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/retrieve-email-notification-histories</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/retrieve-email-notification-histories' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/retrieve-email-notification-histories</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - EmailNotificationHistoryResponse</i>
 	 * EmailNotificationHistoryResponse response = vaultClient.newRequest(LogRequest.class)
@@ -715,7 +715,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse On SUCCESS, Vault retrieves the log from the specified date as a .ZIP file.
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/api_usage?date=YYYY-MM-DD</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/download-daily-api-usage' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/download-daily-api-usage</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/download-daily-api-usage' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/download-daily-api-usage</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - To file</i>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
@@ -775,7 +775,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse On SUCCESS, Vault retrieves the log from the specified date as a .ZIP file.
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/code/runtime?date=YYYY-MM-DD</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/download-sdk-runtime-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/download-sdk-runtime-log</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/download-sdk-runtime-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/download-sdk-runtime-log</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - To file</i>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
@@ -827,7 +827,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse On SUCCESS, Vault retrieves the log from the specified date as a .ZIP file.
 	 * @vapil.api <pre>
 	 * GET api/{version}/logs/workflow/{date}/file</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/download-workflow-activity-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/download-workflow-activity-log</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/download-workflow-activity-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/download-workflow-activity-log</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - To file</i>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
@@ -863,7 +863,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return QueryProfilerSessionBulkResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/query/profiler</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/list-all-sessions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/list-all-sessions</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/list-all-sessions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/list-all-sessions</a>
 	 * @vapil.request <pre>
 	 * QueryProfilerSessionBulkResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.listAllSessions();
@@ -897,7 +897,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return QueryProfilerSessionResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/query/profiler/{session_name}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/list-single-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/list-single-session</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/list-single-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/list-single-session</a>
 	 * @vapil.request <pre>
 	 * QueryProfilerSessionResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.listSingleSession("my_session__c");
@@ -928,7 +928,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return QueryProfilerSessionCreateResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/logs/query/profiler</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/create-new-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/create-new-session</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/create-new-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/create-new-session</a>
 	 * @vapil.request <pre>
 	 * QueryProfilerSessionCreateResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.setUserId(USER_ID)
@@ -997,7 +997,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/logs/query/profiler/{session_name}/actions/end</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/end-active-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/end-active-session</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/end-active-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/end-active-session</a>
 	 * @vapil.request <pre>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.endActiveSession("my_session__c");
@@ -1028,7 +1028,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/query/profiler/{session_name}/results</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/download-session-results' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/download-session-results</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/download-session-results' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/download-session-results</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - Download to file</i>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
@@ -1066,7 +1066,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * DELETE /api/{version}/logs/query/profiler/{session_name}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/delete-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/vql-query-profiler/delete-session</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/delete-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/vql-query-profiler/delete-session</a>
 	 * @vapil.request <pre>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.deleteSession("my_session__c");
@@ -1092,7 +1092,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return SdkProfilingSessionBulkResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/code/profiler</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/retrieve-all-profiling-sessions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/retrieve-all-profiling-sessions</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/retrieve-all-profiling-sessions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/retrieve-all-profiling-sessions</a>
 	 * @vapil.request <pre>
 	 * SdkProfilingSessionBulkResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.retrieveAllProfilingSessions();
@@ -1124,7 +1124,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return SdkProfilingSessionResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/code/profiler/{session_name}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/retrieve-all-profiling-sessions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/retrieve-all-profiling-sessions</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/retrieve-all-profiling-sessions' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/retrieve-all-profiling-sessions</a>
 	 * @vapil.request <pre>
 	 * SdkProfilingSessionResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.retrieveProfilingSession(PROFILING_SESSION_NAME);
@@ -1154,7 +1154,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return SdkProfilingSessionCreateResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/code/profiler</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/create-profiling-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/create-profiling-session</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/create-profiling-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/create-profiling-session</a>
 	 * @vapil.request <pre>
 	 * SdkProfilingSessionCreateResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.setUserId(USER_ID)
@@ -1192,7 +1192,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/code/profiler/{session_name}/actions/end</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/end-profiling-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/end-profiling-session</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/end-profiling-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/end-profiling-session</a>
 	 * @vapil.request <pre>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.endProfilingSession(sessionName);
@@ -1218,7 +1218,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * DELETE /api/{version}/code/profiler/{session_name}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/delete-profiling-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/delete-profiling-session</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/delete-profiling-session' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/delete-profiling-session</a>
 	 * @vapil.request <pre>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.deleteProfilingSession(sessionName);
@@ -1244,7 +1244,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/code/profiler/{session_name}/results</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/download-profiling-session-results' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-request-profiler/download-profiling-session-results</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/download-profiling-session-results' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-request-profiler/download-profiling-session-results</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - Download to file</i>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
@@ -1282,7 +1282,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return SdkDebugSessionBulkResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/code/debug</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/retrieve-all-debug-logs' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/retrieve-all-debug-logs</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/retrieve-all-debug-logs' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/retrieve-all-debug-logs</a>
 	 * @vapil.request <pre>
 	 * SdkDebugSessionBulkResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.setUserId(USER_ID)
@@ -1323,7 +1323,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return SdkDebugSessionResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/code/debug/{id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/retrieve-single-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/retrieve-single-debug-log</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/retrieve-single-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/retrieve-single-debug-log</a>
 	 * @vapil.request <pre>
 	 * SdkDebugSessionResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.retrieveSingleDebugLog(debugLogId);
@@ -1353,7 +1353,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * GET /api/{version}/logs/code/debug/{id}/files</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/download-debug-log-files' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/download-debug-log-files</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/download-debug-log-files' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/download-debug-log-files</a>
 	 * @vapil.request <pre>
 	 * <i>Example 1 - Download to file</i>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
@@ -1393,7 +1393,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return SdkDebugSessionCreateResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/logs/code/debug</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/create-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/create-debug-log</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/create-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/create-debug-log</a>
 	 * @vapil.request <pre>
 	 * SdkDebugSessionCreateResponse createDebugLogResponse = vaultClient.newRequest(LogRequest.class)
 	 * 		.setLogLevel("info__sys")
@@ -1432,7 +1432,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * POST /api/{version}/logs/code/debug/{id}/actions/reset</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/reset-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/reset-debug-log</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/reset-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/reset-debug-log</a>
 	 * @vapil.request <pre>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.resetDebugLog(debugSessionId);
@@ -1458,7 +1458,7 @@ public class LogRequest extends VaultRequest<LogRequest> {
 	 * @return VaultResponse
 	 * @vapil.api <pre>
 	 * DELETE /api/{version}/logs/code/debug/{id}</pre>
-	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/delete-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/logs/sdk-debug-log/delete-debug-log</a>
+	 * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/delete-debug-log' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/logs/sdk-debug-log/delete-debug-log</a>
 	 * @vapil.request <pre>
 	 * VaultResponse response = vaultClient.newRequest(LogRequest.class)
 	 * 		.deleteDebugLog(debugSessionId);

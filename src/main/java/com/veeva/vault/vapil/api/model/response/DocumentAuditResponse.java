@@ -77,6 +77,15 @@ public class DocumentAuditResponse extends AuditDetailsResponse {
 			this.set("field_name", fieldName);
 		}
 
+		@JsonProperty("grouping_id")
+		public String getGroupingId() {
+			return this.getString("grouping_id");
+		}
+
+		public void setGroupingId(String groupingId) {
+			this.set("grouping_id", groupingId);
+		}
+
 		@JsonProperty("item")
 		public String getItem() {
 			return this.getString("item");

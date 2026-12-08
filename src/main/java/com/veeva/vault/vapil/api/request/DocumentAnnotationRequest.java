@@ -11,12 +11,14 @@ import com.veeva.vault.vapil.api.model.response.*;
 import com.veeva.vault.vapil.connector.HttpRequestConnector;
 import com.veeva.vault.vapil.connector.HttpRequestConnector.HttpMethod;
 
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Set;
 
 /**
  * Document Annotation Requests
  *
- * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations">https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations</a>
+ * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations">https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations</a>
  */
 public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRequest> {
     // API Endpoints
@@ -33,8 +35,16 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
     private static final String URL_DOCUMENT_ANNOTATION_PLACEMARK_TYPE_METADATA = "/metadata/objects/documents/annotations/placemarks/types/{placemark_type}";
     private static final String URL_DOCUMENT_ANNOTATION_REFERENCE_TYPE_METADATA = "/metadata/objects/documents/annotations/references/types/{reference_type}";
     private static final String URL_DOCUMENT_ANNOTATION_REPLIES_ADD = "/objects/documents/annotations/replies/batch";
+    private static final String URL_DOCUMENT_ANNOTATIONS_EXPORT_BULK = "/objects/documents/annotations/batch/actions";
 
     // API Request Parameters
+    private static final String PARAM_START_DATE = "start_date";
+    private static final String PARAM_END_DATE = "end_date";
+    private static final String PARAM_INCLUDE_PLACEMARK = "include_placemark";
+
+    // Required date format for the Export Bulk Annotations request
+    private static final String DATE_TIME_PATTERN = "yyyy-MM-dd'T'HH:mm:ss'Z'";
+
     private HttpRequestConnector.BinaryFile binaryFile;
     private String inputPath;
     private String requestString;
@@ -45,6 +55,8 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
     private String paginationId;
     private Set<String> annotationTypes;
     private String json;
+    private ZonedDateTime endDate;
+    private Boolean includePlacemark;
 
     private DocumentAnnotationRequest() {
     }
@@ -61,7 +73,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/documents/{doc_id}/annotations/file</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/export-document-annotations-to-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/export-document-annotations-to-pdf</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/export-document-annotations-to-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/export-document-annotations-to-pdf</a>
      * @vapil.request <pre>
      * <i>Example 1 - Bytes</i>
      * VaultResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
@@ -105,7 +117,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/documents/{doc_id}/versions/{major_version}/{minor_version}/annotations/file</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/export-document-version-annotations-to-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/export-document-version-annotations-to-pdf</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/export-document-version-annotations-to-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/export-document-version-annotations-to-pdf</a>
      * @vapil.request <pre>
      * <i>Example 1 - Bytes</i>
      * VaultResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
@@ -148,7 +160,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/documents/{doc_id}/annotations/file</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/import-document-annotations-from-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/import-document-annotations-from-pdf</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/import-document-annotations-from-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/import-document-annotations-from-pdf</a>
      * @vapil.request <pre>
      * DocumentAnnotationImportResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      * 		.setInputPath(PATH_ANNOTATIONS_FILE)
@@ -190,7 +202,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/documents/{doc_id}/versions/{major_version}/{minor_version}/annotations/file</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/import-document-version-annotations-from-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/import-document-version-annotations-from-pdf</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/import-document-version-annotations-from-pdf' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/import-document-version-annotations-from-pdf</a>
      * @vapil.request <pre>
      * DocumentAnnotationImportResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      * 		.setInputPath(PATH_ANNOTATIONS_FILE)
@@ -232,7 +244,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/metadata/objects/documents/annotations/types/{annotation_type}</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/retrieve-annotation-type-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/retrieve-annotation-type-metadata</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/retrieve-annotation-type-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/retrieve-annotation-type-metadata</a>
      * @vapil.request <pre>
      * DocumentAnnotationTypeMetadataResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      *      .retrieveAnnotationTypeMetadata(AnnotationType.NOTE);
@@ -265,7 +277,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/metadata/objects/documents/annotations/placemarks/types/{placemark_type}</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/retrieve-annotation-placemark-type-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/retrieve-annotation-placemark-type-metadata</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/retrieve-annotation-placemark-type-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/retrieve-annotation-placemark-type-metadata</a>
      * @vapil.request <pre>
      * DocumentAnnotationPlacemarkTypeMetadataResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      *      .retrieveAnnotationPlacemarkTypeMetadata(DocumentAnnotationRequest.PlacemarkType.TEXT);
@@ -297,7 +309,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/metadata/objects/documents/annotations/references/types/{reference_type}</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/retrieve-annotation-reference-type-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/retrieve-annotation-reference-type-metadata</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/retrieve-annotation-reference-type-metadata' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/retrieve-annotation-reference-type-metadata</a>
      * @vapil.request <pre>
      * DocumentAnnotationReferenceTypeMetadataResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      *      .retrieveAnnotationReferenceTypeMetadata(DocumentAnnotationRequest.ReferenceType.DOCUMENT);
@@ -327,7 +339,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/documents/annotations/batch</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/create-multiple-annotations' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/create-multiple-annotations</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/create-multiple-annotations' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/create-multiple-annotations</a>
      * @vapil.request <pre>
      * <i>Example 1 - Json String</i>
      * DocumentAnnotationBulkResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
@@ -371,7 +383,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * POST /api/{version}/objects/documents/annotations/replies/batch</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/add-annotation-replies' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/add-annotation-replies</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/add-annotation-replies' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/add-annotation-replies</a>
      * @vapil.request <pre>
      * <i>Example 1 - Json String</i>
      * DocumentAnnotationBulkResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
@@ -415,7 +427,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * PUT /api/{version}/objects/documents/annotations/batch</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/update-annotations' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/update-annotations</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/update-annotations' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/update-annotations</a>
      * @vapil.request <pre>
      * <i>Example 1 - Json String</i>
      * DocumentAnnotationBulkResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
@@ -463,7 +475,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * POST GET /api/{version}/objects/documents/{doc_id}/versions/{major_version}/{minor_version}/annotations</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-annotations-by-document-version-and-type' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-annotations-by-document-version-and-type</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-annotations-by-document-version-and-type' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-annotations-by-document-version-and-type</a>
      * @vapil.request <pre>
      * DocumentAnnotationReadResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      * 		.readAnnotationsByDocumentVersionAndType(docId, majorVersionNumber, minorVersionNumber);
@@ -512,7 +524,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/documents/{doc_id}/versions/{major_version}/{minor_version}/annotations</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-annotations-by-document-version-and-type' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-annotations-by-document-version-and-type</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-annotations-by-document-version-and-type' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-annotations-by-document-version-and-type</a>
      * @vapil.request <pre>
      * if (response.isPaginated()) {
      *      String nextPageUrl = response.getResponseDetails().getNextPage();
@@ -547,7 +559,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/documents/{doc_id}/versions/{major_version}/{minor_version}/annotations/{annotation_id}</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-annotations-by-id' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-annotations-by-id</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-annotations-by-id' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-annotations-by-id</a>
      * @vapil.request <pre>
      * DocumentAnnotationReadResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      *      .readAnnotationsById(docId, majorVersionNumber, minorVersionNumber, annotationId);
@@ -584,7 +596,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/documents/{doc_id}/versions/{major_version}/{minor_version}/annotations/{annotation_id}/replies</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-replies-of-parent-annotation' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-replies-of-parent-annotation</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-replies-of-parent-annotation' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-replies-of-parent-annotation</a>
      * @vapil.request <pre>
      * DocumentAnnotationReplyReadResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
      *      .readRepliesOfParentAnnotation(docId, majorVersionNumber, minorVersionNumber, annotationId);
@@ -630,7 +642,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * GET /api/{version}/objects/documents/{doc_id}/versions/{major_version}/{minor_version}/annotations/{annotation_id}/replies</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-replies-of-parent-annotation' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/read-replies-of-parent-annotation</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-replies-of-parent-annotation' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/read-replies-of-parent-annotation</a>
      * @vapil.request <pre>
      * if (response.isPaginated()) {
      *      String nextPageUrl = response.getResponseDetails().getNextPage();
@@ -660,7 +672,7 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
      *
      * @vapil.api <pre>
      * DELETE/api/{version}/objects/documents/annotations/batch</pre>
-     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/delete-annotations' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.2/documents/document-annotations/delete-annotations</a>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/delete-annotations' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/delete-annotations</a>
      * @vapil.request <pre>
      * <i>Example 1 - CSV input</i>
      * DocumentAnnotationBulkResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
@@ -708,6 +720,49 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
             request.addBinary(contentType, binaryFile.getBinaryContent());
 
         return send(HttpMethod.DELETE, request, DocumentAnnotationBulkResponse.class);
+    }
+
+    /**
+     * <b>Export Bulk Annotations</b>
+     * <br>
+     * Export all annotations created or modified within a specified date range across documents to the Vault's
+     * file staging. This starts an asynchronous job. Poll the job with {@link JobRequest#retrieveJobStatus(int)},
+     * then download the resulting file with {@link FileStagingRequest#downloadItemContent(String)} using the
+     * content href returned on the completed job.
+     *
+     * @param startDate Start of the date range, inclusive. Matches annotations whose modified date falls on or
+     *                  after this value. If the modified date is null, uses the created date.
+     *
+     * @return DocumentAnnotationExportResponse
+     *
+     * @vapil.api <pre>
+     * POST /api/{version}/objects/documents/annotations/batch/actions</pre>
+     * @vapil.vaultlink <a href='https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/export-bulk-annotations' target='_blank'>https://general.veevavault.dev/vault-api/api-reference/26.3/documents/document-annotations/export-bulk-annotations</a>
+     * @vapil.request <pre>
+     * DocumentAnnotationExportResponse response = vaultClient.newRequest(DocumentAnnotationRequest.class)
+     *      .setEndDate(endDate)
+     *      .setIncludePlacemark(true)
+     *      .exportBulkAnnotations(startDate);
+     * </pre>
+     * @vapil.response <pre>
+     * System.out.println("Job ID: " + response.getData().getJobId());
+     * System.out.println("Url: " + response.getData().getUrl());
+     * </pre>
+     */
+    public DocumentAnnotationExportResponse exportBulkAnnotations(ZonedDateTime startDate) {
+        HttpRequestConnector request = new HttpRequestConnector(vaultClient.getAPIEndpoint(URL_DOCUMENT_ANNOTATIONS_EXPORT_BULK));
+
+        request.addQueryParam(PARAM_START_DATE, getFormattedDate(startDate));
+
+        if (endDate != null) {
+            request.addQueryParam(PARAM_END_DATE, getFormattedDate(endDate));
+        }
+
+        if (includePlacemark != null) {
+            request.addQueryParam(PARAM_INCLUDE_PLACEMARK, includePlacemark);
+        }
+
+        return send(HttpMethod.POST, request, DocumentAnnotationExportResponse.class);
     }
 
     /*
@@ -837,6 +892,41 @@ public class DocumentAnnotationRequest extends VaultRequest<DocumentAnnotationRe
     public DocumentAnnotationRequest setJson(String json) {
         this.json = json;
         return this;
+    }
+
+    /**
+     * End of the date range, inclusive, for the Export Bulk Annotations request. If omitted, defaults to the
+     * current date and time. The range between the start date and end date cannot exceed one year.
+     *
+     * @param endDate end date
+     * @return DocumentAnnotationRequest
+     */
+    public DocumentAnnotationRequest setEndDate(ZonedDateTime endDate) {
+        this.endDate = endDate;
+        return this;
+    }
+
+    /**
+     * When true, includes each annotation's placemark data in the Export Bulk Annotations response. Defaults to
+     * false to improve performance.
+     *
+     * @param includePlacemark whether to include placemark data in the export
+     * @return DocumentAnnotationRequest
+     */
+    public DocumentAnnotationRequest setIncludePlacemark(Boolean includePlacemark) {
+        this.includePlacemark = includePlacemark;
+        return this;
+    }
+
+    /**
+     * Converts the date to the proper string format expected by the API
+     *
+     * @param date The date to convert
+     * @return Formatted date as string
+     */
+    private String getFormattedDate(ZonedDateTime date) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(DATE_TIME_PATTERN);
+        return date.format(formatter);
     }
 
     /**

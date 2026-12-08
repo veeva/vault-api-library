@@ -31,6 +31,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -1198,6 +1200,69 @@ public class DocumentAnnotationRequestTest {
                 assertNotNull(deletedAnnotation.getDocumentVersionId());
                 assertNotNull(deletedAnnotation.getGlobalVersionId());
             }
+        }
+    }
+
+    @Nested
+    @Tag("SmokeTest")
+    @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+    @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+    @DisplayName("successfully export bulk annotations with the required parameter only")
+    class TestExportBulkAnnotationsRequiredParams {
+
+        DocumentAnnotationExportResponse exportBulkAnnotationsResponse;
+
+        @Test
+        @Order(1)
+        public void testRequest() {
+            ZonedDateTime startDate = ZonedDateTime.now(ZoneId.of("UTC")).minusDays(30);
+
+            exportBulkAnnotationsResponse = vaultClient.newRequest(DocumentAnnotationRequest.class)
+                    .exportBulkAnnotations(startDate);
+
+            assertNotNull(exportBulkAnnotationsResponse);
+        }
+
+        @Test
+        @Order(2)
+        public void testResponse() {
+            assertTrue(exportBulkAnnotationsResponse.isSuccessful());
+            assertNotNull(exportBulkAnnotationsResponse.getData());
+            assertNotNull(exportBulkAnnotationsResponse.getData().getJobId());
+            assertNotNull(exportBulkAnnotationsResponse.getData().getUrl());
+        }
+    }
+
+    @Nested
+    @Tag("SmokeTest")
+    @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+    @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+    @DisplayName("successfully export bulk annotations with all parameters")
+    class TestExportBulkAnnotationsAllParams {
+
+        DocumentAnnotationExportResponse exportBulkAnnotationsResponse;
+
+        @Test
+        @Order(1)
+        public void testRequest() {
+            ZonedDateTime startDate = ZonedDateTime.now(ZoneId.of("UTC")).minusDays(60);
+            ZonedDateTime endDate = ZonedDateTime.now(ZoneId.of("UTC")).minusDays(1);
+
+            exportBulkAnnotationsResponse = vaultClient.newRequest(DocumentAnnotationRequest.class)
+                    .setEndDate(endDate)
+                    .setIncludePlacemark(true)
+                    .exportBulkAnnotations(startDate);
+
+            assertNotNull(exportBulkAnnotationsResponse);
+        }
+
+        @Test
+        @Order(2)
+        public void testResponse() {
+            assertTrue(exportBulkAnnotationsResponse.isSuccessful());
+            assertNotNull(exportBulkAnnotationsResponse.getData());
+            assertNotNull(exportBulkAnnotationsResponse.getData().getJobId());
+            assertNotNull(exportBulkAnnotationsResponse.getData().getUrl());
         }
     }
 }

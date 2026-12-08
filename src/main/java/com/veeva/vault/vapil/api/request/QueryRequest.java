@@ -25,10 +25,15 @@ import com.veeva.vault.vapil.connector.HttpRequestConnector.HttpMethod;
  * See {@link #query(String)} for example request and response methods, including reading of the resulting
  * data and handling of the X-VaultAPI-DescribeQuery parameter.
  *
- * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.2/vault-query-language-vql">https://general.veevavault.dev/vault-api/api-reference/26.2/vault-query-language-vql</a>
+ * @vapil.apicoverage <a href="https://general.veevavault.dev/vault-api/api-reference/26.3/vault-query-language-vql">https://general.veevavault.dev/vault-api/api-reference/26.3/vault-query-language-vql</a>
  */
 public class QueryRequest extends VaultRequest<QueryRequest> {
 	private static Logger log = LoggerFactory.getLogger(QueryRequest.class);
+
+	/**
+	 * <b>X-VaultAPI-Explain</b> If present, retrieve a query execution cost estimate instead of query results
+	 */
+	public static final String HTTP_HEADER_VAULT_EXPLAIN = "X-VaultAPI-Explain";
 
 	/**
 	 * <b>X-VaultAPI-DescribeQuery</b> Set to true to include static field metadata in the response
@@ -52,6 +57,7 @@ public class QueryRequest extends VaultRequest<QueryRequest> {
 	private Boolean queryDescribe = false;
 	private RecordPropertyType recordPropertyType = null;
 	private DocumentPropertyType documentPropertyType = null;
+	private ExplainType explainType = null;
 
 	private QueryRequest() {
 	}
@@ -125,6 +131,21 @@ public class QueryRequest extends VaultRequest<QueryRequest> {
 	 *     System.out.println("\tField Label = " + field.getLabel());
 	 *   }
 	 * }</pre>
+	 * @vapil.response <pre>
+	 * <i>Example reading of X-VaultAPI-Explain results</i>
+	 * The X-VaultAPI-Explain header can be set via the {@link #setExplain(ExplainType)} method. When set, the
+	 * response contains an explain_plan instead of query results, with an example response:
+	 *
+	 * if (response.getExplainPlan() != null) {
+	 *   System.out.println("Explain Level = " + response.getExplainLevel());
+	 *   System.out.println("Query String = " + response.getQueryString());
+	 *   System.out.println("Cardinality Basis = " + response.getExplainPlan().getCardinalityBasis());
+	 *
+	 *   for (QueryResponse.ExplainPlan.ExplainTarget target : response.getExplainPlan().getTargets()) {
+	 *     System.out.println("\tObject = " + target.getObject());
+	 *     System.out.println("\tInitial Row Count = " + target.getInitialRowCount());
+	 *   }
+	 * }</pre>
 	 */
 	public QueryResponse query(String vql) {
 		HttpRequestConnector request = new HttpRequestConnector(vaultClient.getAPIEndpoint(URL_QUERY));
@@ -141,6 +162,9 @@ public class QueryRequest extends VaultRequest<QueryRequest> {
 
 		if (documentPropertyType != null)
 			request.addHeaderParam(HTTP_HEADER_VAULT_DOCUMENT_PROPERTIES, documentPropertyType.getValue());
+
+		if (explainType != null)
+			request.addHeaderParam(HTTP_HEADER_VAULT_EXPLAIN, explainType.getValue());
 
 		return send(HttpMethod.POST, request, QueryResponse.class);
 	}
@@ -199,6 +223,24 @@ public class QueryRequest extends VaultRequest<QueryRequest> {
 	}
 
 	/**
+	 * Level for the X-VaultAPI-Explain header
+	 */
+	public enum ExplainType {
+		VERBOSE("verbose"),
+		ANALYZE("analyze");
+
+		private String value;
+
+		ExplainType(String value) {
+			this.value = value;
+		}
+
+		public String getValue() {
+			return value;
+		}
+	}
+
+	/**
 	 * Download option for Document Token
 	 */
 	public enum RecordPropertyType {
@@ -248,6 +290,32 @@ public class QueryRequest extends VaultRequest<QueryRequest> {
 	 */
 	public QueryRequest setDescribeQuery(Boolean queryDescribe) {
 		this.queryDescribe = queryDescribe;
+		return this;
+	}
+
+	/**
+	 * <b>X-VaultAPI-Explain</b>
+	 * <p>
+	 * If present, retrieve a query execution cost estimate instead of query results.
+	 * Valid values are "verbose" and "analyze". Cannot be combined with
+	 * X-VaultAPI-DescribeQuery, X-VaultAPI-RecordProperties, or X-VaultAPI-DocumentProperties.
+	 *
+	 * @param explainType explain level
+	 * @return The Request
+	 * @vapil.response <i>Example results of a query explain</i>
+	 * <pre>
+	 * if (response.getExplainPlan() != null) {
+	 *   System.out.println("Explain Level = " + response.getExplainLevel());
+	 *   System.out.println("Cardinality Basis = " + response.getExplainPlan().getCardinalityBasis());
+	 *
+	 *   for (QueryResponse.ExplainPlan.ExplainTarget target : response.getExplainPlan().getTargets()) {
+	 *     System.out.println("\tObject = " + target.getObject());
+	 *     System.out.println("\tInitial Row Count = " + target.getInitialRowCount());
+	 *   }
+	 * }</pre>
+	 */
+	public QueryRequest setExplain(ExplainType explainType) {
+		this.explainType = explainType;
 		return this;
 	}
 

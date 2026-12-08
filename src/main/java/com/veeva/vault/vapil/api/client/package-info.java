@@ -40,6 +40,24 @@
  *      }
  * </pre>
  *
+ * <h2>Authenticate with an API Access Token</h2>
+ * <pre>
+ *      VaultClient vaultClient = VaultClient
+ *           .newClientBuilder(VaultClient.AuthenticationType.API_ACCESS_TOKEN)
+ *           .withVaultClientId("verteobiotech-vault-demo") //required
+ *           .withVaultDNS("verteobiotech.veevavault.com") //required
+ *           .withVaultApiAccessToken("veeva-vault-123456ABCDEFG") //required
+ *           .withValidation(true) //default = true
+ *           .withApiErrorLogging(true) //default = true
+ *           .withHttpTimeout(60) //default = 60
+ *           .build();
+ *
+ *      System.out.println("Response Status: " + vaultClient.getAuthenticationResponse().getResponseStatus());
+ *      if (!vaultClient.hasApiAccessToken()) {
+ *          System.out.println("Login failed");
+ *      }
+ * </pre>
+ *
  * <h2>Authenticate with a JSON settings file</h2>
  * Example settings files can be found <a href="https://github.com/veeva/vault-api-library/tree/main/src/test/resources/settings_files">here</a>
  * <pre>

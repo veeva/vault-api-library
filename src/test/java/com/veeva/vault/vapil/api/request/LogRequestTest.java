@@ -11,6 +11,7 @@ import com.veeva.vault.vapil.api.client.VaultClient;
 import com.veeva.vault.vapil.api.model.common.QueryProfilerSession;
 import com.veeva.vault.vapil.api.model.common.SdkDebugSession;
 import com.veeva.vault.vapil.api.model.common.SdkProfilingSession;
+import com.veeva.vault.vapil.extension.DocumentRequestHelper;
 import com.veeva.vault.vapil.extension.FileHelper;
 import com.veeva.vault.vapil.extension.ObjectRecordRequestHelper;
 import org.junit.jupiter.api.*;
@@ -258,6 +259,21 @@ public class LogRequestTest {
 	class TestRetrieveAuditDetailsDocument {
 
 		DocumentAuditResponse retrieveAuditDetailsResponse = null;
+		List<Integer> docIds = new ArrayList<>();
+
+		@BeforeAll
+		public void setup() {
+			// Create a fresh document so a guaranteed UploadDocBulk audit entry exists within the query window
+			DocumentBulkResponse createDocumentsResponse = DocumentRequestHelper.createMultipleDocuments(vaultClient, 1);
+			for (DocumentResponse documentResponse : createDocumentsResponse.getData()) {
+				docIds.add(documentResponse.getDocument().getId());
+			}
+		}
+
+		@AfterAll
+		public void teardown() {
+			DocumentRequestHelper.deleteDocuments(vaultClient, docIds);
+		}
 
 		@Test
 		@Order(1)
@@ -265,7 +281,7 @@ public class LogRequestTest {
 			retrieveAuditDetailsResponse = vaultClient.newRequest(LogRequest.class)
 					.setStartDateTime(ZonedDateTime.now(ZoneId.of("UTC")).minusDays(10))
 					.setLimit(10)
-					.setEvents(new HashSet<>(Arrays.asList("UploadDocBulk", "ExportBinder")))
+					.setEvents(new HashSet<>(Arrays.asList("UploadDocBulk")))
 					.retrieveAuditDetails(LogRequest.AuditTrailType.DOCUMENT);
 
 			assertNotNull(retrieveAuditDetailsResponse);
@@ -279,9 +295,12 @@ public class LogRequestTest {
 			assertNotNull(auditDetails.getDetailsObject().getName());
 			assertNotNull(auditDetails.getDetailsObject().getUrl());
 
-			for (DocumentAudit documentAuditData : retrieveAuditDetailsResponse.getData()) {
+			List<DocumentAudit> data = retrieveAuditDetailsResponse.getData();
+			assertFalse(data.isEmpty());
+			for (DocumentAudit documentAuditData : data) {
 				assertNotNull(documentAuditData.getId());
 				assertNotNull(documentAuditData.getTimestamp());
+				assertNotNull(documentAuditData.getGroupingId());
 			}
 		}
 	}
@@ -600,6 +619,7 @@ public class LogRequestTest {
 				assertNotNull(data.getTimestamp());
 				assertNotNull(data.getUserName());
 				assertNotNull(data.getFullName());
+				assertNotNull(data.getGroupingId());
 			}
 		}
 	}

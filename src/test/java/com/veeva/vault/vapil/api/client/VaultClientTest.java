@@ -7,6 +7,7 @@ import com.veeva.vault.vapil.api.model.response.AuthenticationResponse;
 import com.veeva.vault.vapil.api.model.response.OauthTokenResponse;
 import com.veeva.vault.vapil.api.model.response.VaultResponse;
 import com.veeva.vault.vapil.api.request.AuthenticationRequest;
+import com.veeva.vault.vapil.api.request.DomainRequest;
 import com.veeva.vault.vapil.connector.HttpRequestConnector;
 import com.veeva.vault.vapil.connector.HttpResponseConnector;
 import com.veeva.vault.vapil.extension.AbstractVaultClientParameterResolver;
@@ -360,8 +361,8 @@ public class VaultClientTest {
                     .build();
 
             assertTrue(testClient.hasApiAccessToken());
-            keepAliveResponse = testClient.newRequest(AuthenticationRequest.class)
-                .sessionKeepAlive();
+            keepAliveResponse = testClient.newRequest(DomainRequest.class)
+                .retrieveDomainInformation();
         }
 
         @Test
@@ -392,7 +393,7 @@ public class VaultClientTest {
                     .build();
 
             assertTrue(testClient.hasApiAccessToken());
-            keepAliveResponse = testClient.newRequest(AuthenticationRequest.class).sessionKeepAlive();
+            keepAliveResponse = testClient.newRequest(DomainRequest.class).retrieveDomainInformation();
         }
 
         @Test
